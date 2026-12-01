@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080711">
+<title>For Priyanka — A Universe Made for You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+:root{--bg:#080711;--gold:#e8c98c;--rose:#e9a7bb;--cream:#fff4e9;--muted:#c5b8c7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit}
+#stars,#petals{position:fixed;inset:0;pointer-events:none;z-index:0}
+#stars{background:radial-gradient(ellipse at 50% 20%,#28203d 0%,#100d1d 40%,#080711 78%)}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff5df;opacity:.35;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.5)}}
+#petals{overflow:hidden}
+.petal{position:absolute;top:-10vh;color:#e9a7bb;opacity:0;animation:fall linear infinite;text-shadow:0 0 12px #e9a7bb}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}10%{opacity:.7}90%{opacity:.45}100%{transform:translate3d(80px,110vh,0) rotate(540deg);opacity:0}}
+main{position:relative;z-index:1}
+section{min-height:100svh;padding:90px 22px;display:flex;align-items:center;justify-content:center;position:relative}
+.inner{width:min(1040px,100%);margin:auto;text-align:center}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-size:.67rem}
+h1,h2,.script{font-family:'Cormorant Garamond',serif;font-weight:300}
+h1{font-size:clamp(3.5rem,10vw,8rem);line-height:.9;margin:22px 0;color:#fff3e4}
+h2{font-size:clamp(2.6rem,7vw,5rem);margin:15px 0 25px}
+.gold{color:var(--gold)}
+.rose{color:var(--rose)}
+.lead{color:var(--muted);font-size:clamp(.95rem,2vw,1.1rem);line-height:1.9;max-width:590px;margin:20px auto}
+.btn{border:1px solid rgba(232,201,140,.65);color:var(--cream);background:linear-gradient(120deg,rgba(232,201,140,.13),rgba(233,167,187,.08));padding:15px 27px;border-radius:999px;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;cursor:pointer;transition:.35s;box-shadow:0 0 35px #e8c98c12}
+.btn:hover{transform:translateY(-3px);background:rgba(232,201,140,.2);box-shadow:0 0 35px #e8c98c35}
+.hero-orbit{width:230px;height:230px;border:1px solid #e8c98c55;border-radius:50%;margin:0 auto 35px;display:grid;place-items:center;position:relative;box-shadow:0 0 70px #c18dca20,inset 0 0 50px #e8c98c0b}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid #e8c98c25;border-radius:50%;inset:15px;animation:spin 24s linear infinite}
+.hero-orbit:after{inset:-12px;border-style:dashed;animation-direction:reverse;animation-duration:45s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.moon{font-size:5rem;filter:drop-shadow(0 0 24px #f6dca0aa);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}
+.scrollhint{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font-size:.65rem;letter-spacing:.25em;color:#a99aaa;text-transform:uppercase}
+.scrollhint:after{content:"";display:block;width:1px;height:35px;background:linear-gradient(var(--gold),transparent);margin:12px auto 0}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity 1s ease,transform 1s ease}
+.reveal.visible{opacity:1;transform:none}
+.divider{width:75px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-top:42px}
+.photo{position:relative;border:1px solid #e8c98c55;padding:7px;background:linear-gradient(145deg,#e8c98c30,#ffffff05);border-radius:180px 180px 18px 18px;overflow:hidden;box-shadow:0 18px 55px #0008;transition:.5s}
+.photo:nth-child(even){transform:translateY(35px)}
+.photo:hover{transform:translateY(-8px) scale(1.025)}
+.photo img{width:100%;height:390px;object-fit:cover;border-radius:180px 180px 13px 13px;display:block;filter:saturate(.86);transition:1s}
+.photo:hover img{filter:saturate(1.1);transform:scale(1.04)}
+.photo span{display:block;padding:13px 4px 9px;font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.2rem}
+.memory-note{color:#c9b8c7;font-size:.83rem;letter-spacing:.08em;margin-top:16px}
+.letter-wrap{max-width:760px;margin:0 auto;padding:clamp(25px,6vw,58px);border:1px solid #e8c98c55;background:linear-gradient(145deg,#ffffff0b,#e8c98c08);backdrop-filter:blur(12px);box-shadow:0 25px 90px #0008;position:relative}
+.letter-wrap:before{content:"✦";position:absolute;top:-16px;left:50%;transform:translateX(-50%);color:var(--gold);background:var(--bg);padding:0 18px;font-size:1.2rem}
+.letter{font-family:'Cormorant Garamond',serif;font-size:clamp(1.22rem,2.5vw,1.55rem);line-height:1.75;color:#f3e7df;text-align:left;white-space:pre-line}
+.letter strong{color:var(--rose);font-weight:600}
+.final-line{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.6rem);line-height:1.25;color:#fff1e6;max-width:850px;margin:30px auto}
+.heart{display:inline-block;color:#e99ab5;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+.footer{color:#988b9c;font-size:.72rem;letter-spacing:.12em;margin-top:45px}
+.spark{position:absolute;color:var(--gold);animation:twinkle 2s infinite}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}.photo img{height:280px}.photo:nth-child(even){transform:translateY(20px)}section{padding:75px 18px}.hero-orbit{width:185px;height:185px}.moon{font-size:4rem}}
+@media(max-width:390px){.photo img{height:230px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div id="petals"></div>
+<main>
+<section id="home">
+ <div class="inner">
+  <div class="hero-orbit"><div class="moon">☾</div></div>
+  <div class="eyebrow">A little universe, just for you</div>
+  <h1>Priyanka<span class="gold">.</span></h1>
+  <p class="lead">Some surprises are made with words. This one is made with memories, stardust, and a little piece of my heart.</p>
+  <button class="btn" onclick="document.querySelector('#memories').scrollIntoView({behavior:'smooth'})">Open your surprise <span class="rose">✦</span></button>
+  <div class="scrollhint">Scroll into our little universe</div>
+ </div>
+</section>
+<section id="memories">
+ <div class="inner reveal">
+  <div class="eyebrow">Chapter one · little moments, forever memories</div>
+  <h2>Our <span class="gold">beautiful</span> memories</h2>
+  <p class="lead">A few moments, a thousand feelings. प्रत्येक आठवण मनाच्या खूप जवळ आहे. ❤️</p>
+  <div class="divider"></div>
+  <div class="gallery">
+   <div class="photo"><img src="assets/memory-1.jpg" alt="A memory together"><span>One lovely moment</span></div>
+   <div class="photo"><img src="assets/memory-2.jpg" alt="A selfie together"><span>Just us, being us</span></div>
+   <div class="photo"><img src="assets/memory-3.jpg" alt="Priyanka by the sea"><span>Your sunshine smile</span></div>
+   <div class="photo"><img src="assets/memory-4.jpg" alt="A beautiful portrait of Priyanka"><span>Simply you</span></div>
+  </div>
+  <p class="memory-note">Aadani Kalu, तू अशीच हसत राहा. ✨</p>
+ </div>
+</section>
+<section id="letter">
+ <div class="inner reveal">
+  <div class="eyebrow">Chapter two · from my heart to yours</div>
+  <h2>A letter for <span class="rose">you</span></h2>
+  <div class="letter-wrap">
+   <div class="letter">Happy Birthday, Priyanka! ❤️✨
+
+I don't know if words will ever be enough to describe how special you are, but today I just want to remind you that you deserve all the happiness, love, and beautiful moments in this world.
+
+There's something about you that makes you different from everyone else. Your smile, your presence, the little things about you… everything has a way of making my day better without you even realizing it. ❤️
+
+I don't know what the future holds, but I genuinely wish to see you happy, smiling, and achieving everything your heart dreams of.
+
+May this new chapter of your life be filled with endless happiness, unforgettable memories, and all the love you deserve.
+
+And if I could make one birthday wish for myself, it would be to see that beautiful smile of yours a little more often. 🥹❤️
+
+<strong>Stay the way you are, because someone out here thinks you're truly one of a kind.</strong>
+
+Happy Birthday once again, beautiful! ❤️🌙</div>
+  </div>
+ </div>
+</section>
+<section id="forever">
+ <div class="inner reveal">
+  <div class="eyebrow">15 · 01 · 2027</div>
+  <div class="hero-orbit" style="width:160px;height:160px;margin-top:35px"><div class="moon" style="font-size:3.4rem">♡</div></div>
+  <h2>Happy Birthday,<br><span class="gold">Aadani Kalu</span></h2>
+  <p class="final-line">Some people are special without even trying, and you're one of those people for me.</p>
+  <div class="divider"></div>
+  <div style="font-size:2rem" class="heart">❤️</div>
+  <p class="lead">तुझं प्रत्येक स्वप्न पूर्ण होवो. तुझ्या आयुष्यात नेहमी आनंद, प्रेम आणि सुंदर क्षण असू देत.</p>
+  <button class="btn" onclick="celebrate()">One last little sparkle ✨</button>
+  <div class="footer">MADE WITH LOVE · JUST FOR PRIYANKA</div>
+ </div>
+</section>
+</main>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<125;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.animationDuration=(2+Math.random()*4)+'s';if(i%9===0){s.style.width='3px';s.style.height='3px'}stars.appendChild(s)}
+const petals=document.getElementById('petals');
+for(let i=0;i<17;i++){const p=document.createElement('span');p.className='petal';p.textContent=['✦','✧','♡','❀'][i%4];p.style.left=Math.random()*100+'%';p.style.animationDuration=(13+Math.random()*15)+'s';p.style.animationDelay=(-Math.random()*25)+'s';p.style.fontSize=(10+Math.random()*13)+'px';petals.appendChild(p)}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.13});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function celebrate(){for(let i=0;i<42;i++){const h=document.createElement('span');h.textContent=['❤','✦','♡','✨'][Math.floor(Math.random()*4)];h.style.position='fixed';h.style.left=(10+Math.random()*80)+'vw';h.style.top=(35+Math.random()*45)+'vh';h.style.zIndex=10;h.style.pointerEvents='none';h.style.fontSize=(14+Math.random()*22)+'px';h.style.color=['#e9a7bb','#e8c98c','#fff1e6'][i%3];h.style.transition='transform 2.4s ease-out,opacity 2.4s';document.body.appendChild(h);requestAnimationFrame(()=>{h.style.transform=`translate(${(Math.random()-.5)*180}px,-${100+Math.random()*260}px) rotate(${Math.random()*220}deg) scale(.3)`;h.style.opacity='0'});setTimeout(()=>h.remove(),2500)}}
+</script>
+</body>
+</html>
